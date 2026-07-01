@@ -7,8 +7,7 @@ The name `mermaid-cli` is already used by another package (a Mermaid file render
 ## Prerequisites
 
 1. Create a [PyPI account](https://pypi.org/account/register/)
-2. Create the `codemmd` project on PyPI (first upload creates it automatically)
-3. Push this repo to GitHub and update `[project.urls]` in `pyproject.toml` if your repo URL differs
+2. Push this repo to [github.com/imddevaraj/mermaid-cli](https://github.com/imddevaraj/mermaid-cli)
 
 ## Option 1: GitHub Release (recommended)
 
@@ -18,8 +17,8 @@ Trusted publishing avoids storing API tokens in GitHub secrets.
 
 1. On [pypi.org](https://pypi.org/manage/account/publishing/), add a trusted publisher:
    - PyPI project name: `codemmd`
-   - Owner: your GitHub username or org
-   - Repository: `codemmd` (or your repo name)
+   - Owner: `imddevaraj`
+   - Repository: `mermaid-cli`
    - Workflow: `publish.yml`
    - Environment: `pypi`
 

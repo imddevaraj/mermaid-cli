@@ -28,10 +28,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/devarajdurairaj/codemmd"
-Repository = "https://github.com/devarajdurairaj/codemmd"
-Issues = "https://github.com/devarajdurairaj/codemmd/issues"
-Documentation = "https://github.com/devarajdurairaj/codemmd#readme"
+Homepage = "https://github.com/imddevaraj/mermaid-cli"
+Repository = "https://github.com/imddevaraj/mermaid-cli"
+Issues = "https://github.com/imddevaraj/mermaid-cli/issues"
+Documentation = "https://github.com/imddevaraj/mermaid-cli#readme"
 
 [project.scripts]
 codemmd = "codemmd.cli:main"

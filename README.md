@@ -58,8 +58,8 @@ The `render` command uses `npx @mermaid-js/mermaid-cli` by default. Override wit
 Clone the repo and install in editable mode:
 
 ```bash
-git clone https://github.com/devarajdurairaj/codemmd.git
-cd codemmd
+git clone https://github.com/imddevaraj/mermaid-cli.git
+cd mermaid-cli
 uv sync
 uv tool install --editable .
 ```
