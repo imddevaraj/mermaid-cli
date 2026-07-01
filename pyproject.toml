@@ -1,0 +1,109 @@
+[project]
+name = "codemmd"
+version = "0.1.0"
+description = "Generate Mermaid class and dependency diagrams from Python source code"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Devaraj Durairaj", email = "devaraj.durairaj@hidglobal.com" },
+]
+requires-python = ">=3.10"
+keywords = ["mermaid", "diagram", "python", "class-diagram", "documentation", "cli", "ast"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Documentation",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/devarajdurairaj/codemmd"
+Repository = "https://github.com/devarajdurairaj/codemmd"
+Issues = "https://github.com/devarajdurairaj/codemmd/issues"
+Documentation = "https://github.com/devarajdurairaj/codemmd#readme"
+
+[project.scripts]
+codemmd = "codemmd.cli:main"
+mmdc = "codemmd.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.47.0",
+    "ruff>=0.15.20",
+]
+
+[tool.poe]
+executor.type = "uv"
+
+[tool.poe.tasks]
+install = { help = "Install codemmd globally on PATH", cmd = "uv tool install --editable ." }
+sync = { help = "Install project dependencies", cmd = "uv sync" }
+build = { help = "Build sdist and wheel for PyPI", cmd = "uv build" }
+
+[tool.poe.tasks.lint]
+help = "Run ruff linter"
+cmd = "ruff check ${path}"
+args = [{ name = "path", default = "." }]
+
+[tool.poe.tasks.format]
+help = "Format code with ruff"
+cmd = "ruff format ${path}"
+args = [{ name = "path", default = "." }]
+
+[tool.poe.tasks.classes]
+help = "Generate a class diagram from Python source"
+cmd = "codemmd classes ${source} -o ${output}"
+args = [
+    { name = "source", default = "examples/sample" },
+    { name = "output", default = "output/classes.mmd" },
+]
+
+[tool.poe.tasks.deps]
+help = "Generate a module dependency graph from Python imports"
+cmd = "codemmd deps ${source} -o ${output}"
+args = [
+    { name = "source", default = "examples/sample" },
+    { name = "output", default = "output/deps.mmd" },
+]
+
+[tool.poe.tasks.diagrams]
+help = "Generate all diagram types for a source path"
+sequence = ["classes", "deps"]
+
+[tool.poe.tasks.render]
+help = "Render a .mmd file to SVG using @mermaid-js/mermaid-cli"
+cmd = "codemmd render ${input} -o ${output}"
+args = [
+    { name = "input", default = "output/classes.mmd" },
+    { name = "output", default = "output/classes.svg" },
+]
+
+[tool.poe.tasks.demo]
+help = "Generate sample diagrams from the bundled example"
+sequence = ["diagrams"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.uv.build-backend]
+module-name = "codemmd"
+module-root = "src"
